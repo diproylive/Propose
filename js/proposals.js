@@ -80,11 +80,13 @@
     function dodge() {
       escapes++;
       const arenaRect = arena.getBoundingClientRect();
-      const maxX = Math.max(80, arenaRect.width * 0.36);
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = Math.max(24, Math.min(arenaRect.width * 0.34, (arenaRect.width - btnRect.width) * 0.52));
+      const maxY = arenaRect.width < 360 ? 26 : 34;
       const tx = (Math.random() - 0.5) * 2 * maxX;
-      const ty = (Math.random() - 0.5) * 70;
-      noBtn.style.transform = `translate(${tx}px, ${ty}px) scale(${Math.max(0.68, 1 - escapes * 0.06)})`;
-      yesBtn.style.transform = `scale(${Math.min(1.24, 1 + escapes * 0.05)})`;
+      const ty = (Math.random() - 0.5) * 2 * maxY;
+      noBtn.style.transform = `translate(${tx}px, ${ty}px) scale(${Math.max(0.72, 1 - escapes * 0.05)})`;
+      yesBtn.style.transform = `scale(${Math.min(1.18, 1 + escapes * 0.04)})`;
       hintEl.textContent = cheekies[Math.min(escapes - 1, cheekies.length - 1)];
       window.SoundFX.tap();
     }
@@ -514,15 +516,18 @@
     let done = false;
 
     function maxSlide() {
-      return Math.max(80, track.getBoundingClientRect().width - 66);
+      const thumbW = thumb.offsetWidth || 54;
+      return Math.max(60, track.getBoundingClientRect().width - thumbW - 12);
     }
 
+    let currentRatio = 0;
     function setPos(px) {
       const m = maxSlide();
       const clamped = Math.max(0, Math.min(m, px));
+      currentRatio = clamped / m;
       thumb.style.left = `${6 + clamped}px`;
-      const pct = (clamped / m) * 100;
-      fill.style.width = `${Math.min(100, pct + 8)}%`;
+      const pct = currentRatio * 100;
+      fill.style.width = `${Math.min(100, pct + 10)}%`;
       thumb.setAttribute("aria-valuenow", String(Math.round(pct)));
 
       if (pct >= 88 && !done) {
@@ -539,6 +544,12 @@
       }
     }
 
+    const onResize = () => {
+      if (done) thumb.style.left = `${6 + maxSlide()}px`;
+      else setPos(currentRatio * maxSlide());
+    };
+    window.addEventListener("resize", onResize);
+
     const onDown = (e) => {
       if (done) return;
       dragging = true;
@@ -548,7 +559,8 @@
     const onMove = (e) => {
       if (!dragging || done) return;
       const rect = track.getBoundingClientRect();
-      setPos(e.clientX - rect.left - 30);
+      const thumbW = thumb.offsetWidth || 54;
+      setPos(e.clientX - rect.left - thumbW / 2 - 6);
     };
     const onUp = () => {
       if (!dragging || done) return;
@@ -575,6 +587,7 @@
 
     return () => {
       done = true;
+      window.removeEventListener("resize", onResize);
       thumb.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);

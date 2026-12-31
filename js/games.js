@@ -49,13 +49,14 @@
 
     function resize() {
       const rect = wrap.getBoundingClientRect();
-      cw = Math.max(280, rect.width);
-      ch = Math.max(280, rect.height);
+      cw = Math.max(220, rect.width);
+      ch = Math.max(220, rect.height);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = cw * dpr;
       canvas.height = ch * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      basket.x = Math.min(Math.max(basket.x, basket.w / 2), cw - basket.w / 2);
+      basket.w = Math.min(104, Math.max(66, cw * 0.22));
+      basket.x = Math.min(Math.max(basket.x, basket.w / 2 + 8), cw - basket.w / 2 - 8);
     }
     resize();
 
@@ -388,8 +389,8 @@
 
     function resize() {
       const rect = wrap.getBoundingClientRect();
-      cw = Math.max(280, rect.width);
-      ch = Math.max(280, rect.height);
+      cw = Math.max(220, rect.width);
+      ch = Math.max(220, rect.height);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = cw * dpr;
       canvas.height = ch * dpr;
@@ -416,7 +417,8 @@
 
       const target = stars[nextIdx];
       const dist = Math.hypot(px - target.x, py - target.y);
-      if (dist <= 38) {
+      const hitRadius = Math.max(30, Math.min(44, Math.min(cw, ch) * 0.12));
+      if (dist <= hitRadius) {
         window.SoundFX.star(nextIdx);
         window.BackdropFX.burstHearts(rect.left + target.x, rect.top + target.y, 8);
         nextIdx++;
@@ -748,13 +750,14 @@
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
     let scratching = false;
+    let hasScratched = false;
     let won = false;
     let lastCheck = 0;
 
     function paintFoil() {
       const rect = card.getBoundingClientRect();
-      const cw = Math.max(260, rect.width);
-      const ch = Math.max(200, rect.height);
+      const cw = Math.max(220, rect.width);
+      const ch = Math.max(170, rect.height);
       canvas.width = cw;
       canvas.height = ch;
 
@@ -779,17 +782,22 @@
       ctx.strokeStyle = "rgba(110, 40, 62, 0.35)";
       ctx.lineWidth = 2;
       ctx.setLineDash([7, 6]);
-      ctx.strokeRect(14, 14, cw - 28, ch - 28);
+      ctx.strokeRect(12, 12, cw - 24, ch - 24);
       ctx.setLineDash([]);
 
+      const titleSize = Math.max(17, Math.min(24, cw * 0.052));
       ctx.fillStyle = "#5c1b33";
-      ctx.font = "700 22px 'Cormorant Garamond', Georgia, serif";
+      ctx.font = `700 ${titleSize}px 'Cormorant Garamond', Georgia, serif`;
       ctx.textAlign = "center";
       ctx.fillText("✨ Rub Gently To Reveal ✨", cw / 2, ch / 2 - 4);
-      ctx.font = "500 13px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("Something sweet is hiding underneath", cw / 2, ch / 2 + 22);
+      ctx.font = `500 ${Math.max(11, Math.min(13, cw * 0.03))}px 'Plus Jakarta Sans', sans-serif`;
+      ctx.fillText("Something sweet is hiding underneath", cw / 2, ch / 2 + 20);
     }
 
+    const onResize = () => {
+      if (!won && !hasScratched) paintFoil();
+    };
+    window.addEventListener("resize", onResize);
     requestAnimationFrame(paintFoil);
 
     function updateHud(pct) {
@@ -811,6 +819,7 @@
 
     function scratchAt(clientX, clientY) {
       if (won) return;
+      hasScratched = true;
       const rect = canvas.getBoundingClientRect();
       const x = ((clientX - rect.left) / rect.width) * canvas.width;
       const y = ((clientY - rect.top) / rect.height) * canvas.height;
@@ -855,6 +864,7 @@
     wrap.querySelector('[data-act="reveal"]').addEventListener("click", finishReveal);
 
     return () => {
+      window.removeEventListener("resize", onResize);
       canvas.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
@@ -1074,7 +1084,7 @@
         l.y -= l.speed;
         if (l.y < -12) l.y = 104;
         const swayX = l.x + Math.sin(l.phase) * 2.5;
-        l.el.style.left = `${Math.max(4, Math.min(86, swayX))}%`;
+        l.el.style.left = `${Math.max(3, Math.min(80, swayX))}%`;
         l.el.style.top = `${l.y}%`;
       });
       rafId = requestAnimationFrame(tick);
