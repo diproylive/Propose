@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Seven Wishes — A Little Universe For You</title>
+  <meta name="description" content="Seven playful games leading to seven unique animated proposals." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Starlight / Rose-Petal / Fireworks Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <!-- Foreground Confetti & Sparkle Burst Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Aurora Glow Orbs -->
+  <div class="aurora aurora-1" aria-hidden="true"></div>
+  <div class="aurora aurora-2" aria-hidden="true"></div>
+  <div class="aurora aurora-3" aria-hidden="true"></div>
+
+  <!-- Top Navigation Ribbon -->
+  <header class="topbar" id="topbar">
+    <button class="brand" id="btn-home" type="button" aria-label="Return to start">
+      <svg class="brand-heart" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21s-7.2-4.6-9.5-8.9C.6 8.5 2.4 4.5 6.4 4.1c2.2-.2 4.1 1 5.6 2.9 1.5-1.9 3.4-3.1 5.6-2.9 4 .4 5.8 4.4 3.9 8C19.2 16.4 12 21 12 21z" />
+      </svg>
+      <span>Seven Wishes</span>
+    </button>
+
+    <nav class="progress-hearts" id="progress-hearts" aria-label="Chapter progress"></nav>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btn-chapters" type="button" title="Chapters" aria-label="Open chapters menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+        </svg>
+      </button>
+      <button class="icon-btn" id="btn-sound" type="button" title="Toggle sound" aria-label="Toggle sound">
+        <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+          <path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+        </svg>
+        <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+          <path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main App Shell -->
+  <main class="app-shell">
+    <!-- 1. HERO LANDING VIEW -->
+    <section class="view view-hero active" id="view-hero" aria-label="Welcome">
+      <div class="hero-card glass-panel">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          A Little Universe Made Just For You
+        </div>
+
+        <div class="hero-emblem" aria-hidden="true">
+          <div class="emblem-ring r1"></div>
+          <div class="emblem-ring r2"></div>
+          <svg class="emblem-heart" viewBox="0 0 64 64">
+            <defs>
+              <linearGradient id="heartGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffe5d9" />
+                <stop offset="48%" stop-color="#ff8fa3" />
+                <stop offset="100%" stop-color="#d4527a" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#heartGold)"
+              d="M32 56S10 42.3 5.5 27.9C2.6 18.6 8.2 9.5 17.5 9.1c5.8-.2 10.6 3 14.5 8 3.9-5 8.7-8.2 14.5-8 9.3.4 14.9 9.5 12 18.8C54 42.3 32 56 32 56z"
+            />
+          </svg>
+        </div>
+
+        <h1 class="hero-title">
+          Seven Games,<br />
+          <span class="script-accent">Seven Proposals,</span><br />
+          One Beating Heart
+        </h1>
+
+        <p class="hero-subtitle">
+          Every tiny game unlocks a different secret my heart has been saving for you.
+          Play at your own pace, follow the sparkles, and see what awaits at the very last star.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-glow" id="btn-start" type="button">
+            <span>Begin the Journey</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14m-6-6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            </svg>
+          </button>
+          <button class="btn btn-ghost" id="btn-hero-chapters" type="button">
+            Explore All 7 Chapters
+          </button>
+        </div>
+
+        <div class="hero-meta">
+          <span>No names needed</span>
+          <span class="meta-sep">✦</span>
+          <span>7 unique mini-games</span>
+          <span class="meta-sep">✦</span>
+          <span>7 magical reveals</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GAME STAGE VIEW -->
+    <section class="view view-game" id="view-game" aria-label="Mini-game stage">
+      <div class="stage-wrapper">
+        <div class="stage-header">
+          <div class="stage-pill" id="stage-chapter-label">Chapter 1 of 7</div>
+          <h2 class="stage-title" id="stage-title">Catch the Falling Hearts</h2>
+          <p class="stage-instruction" id="stage-instruction">Move gently to catch 7 glowing hearts while dodging the cloudy sighs.</p>
+          <div class="stage-hud" id="stage-hud"></div>
+        </div>
+
+        <div class="game-stage glass-panel" id="game-mount"></div>
+
+        <div class="stage-footer">
+          <button class="btn-link" id="btn-restart-game" type="button">↻ Restart Game</button>
+          <button class="btn-link" id="btn-peek-chapters" type="button">All Chapters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROPOSAL OVERLAY VIEW -->
+    <section class="view view-proposal" id="view-proposal" aria-label="Proposal reveal">
+      <div class="proposal-container" id="proposal-mount"></div>
+    </section>
+
+    <!-- 4. GRAND FINALE KEEPSAKE VIEW -->
+    <section class="view view-finale" id="view-finale" aria-label="Grand finale keepsake">
+      <div class="finale-card glass-panel">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          7 / 7 Hearts Unlocked
+        </div>
+
+        <h2 class="finale-title">
+          You Made Every Star<br />
+          <span class="script-accent">Fall Into Place</span>
+        </h2>
+
+        <p class="finale-subtitle">
+          No names written on paper — just seven little promises, sealed with smiles,
+          lanterns, and the quiet magic of finding someone unforgettable.
+        </p>
+
+        <div class="vows-list" id="vows-list"></div>
+
+        <div class="finale-date" id="finale-date"></div>
+
+        <div class="finale-actions">
+          <button class="btn btn-primary btn-glow" id="btn-download-keepsake" type="button">
+            <span>Save Keepsake Card</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            </svg>
+          </button>
+          <button class="btn btn-ghost" id="btn-fireworks-more" type="button">Launch Fireworks</button>
+          <button class="btn btn-ghost" id="btn-replay-all" type="button">Play Again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chapter Drawer Modal -->
+  <div class="modal-backdrop" id="chapters-modal" aria-hidden="true">
+    <div class="modal-panel glass-panel" role="dialog" aria-modal="true" aria-labelledby="modal-chapters-title">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Your Journey</p>
+          <h3 id="modal-chapters-title">All 7 Chapters &amp; Proposals</h3>
+        </div>
+        <button class="icon-btn" id="btn-close-modal" type="button" aria-label="Close chapters menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+          </svg>
+        </button>
+      </div>
+      <p class="modal-note">Pick any chapter to play right away, or follow them in order for the grand finale.</p>
+      <div class="chapters-grid" id="chapters-grid"></div>
+      <div class="modal-footer">
+        <button class="btn-link" id="btn-reset-progress" type="button">Reset Progress</button>
+        <button class="btn-link" id="btn-open-finale" type="button">View Finale Keepsake →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/backdrop.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/proposals.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
